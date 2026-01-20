@@ -1,35 +1,28 @@
 package com.restaurant.entity;
-
-
 import jakarta.persistence.*;
-import java.time.LocalDate;
-import java.time.LocalTime;
 @Entity
 @Table(name = "bookings")
 public class Booking {
    @Id
    @GeneratedValue(strategy = GenerationType.IDENTITY)
    private Long id;
-   private String name;
-   private LocalDate date;
-   private LocalTime time;
+   private String bookingDate;   // yyyy-MM-dd
+   private String bookingTime;   // HH:mm
    private int persons;
-   private String bookingType;
+   private String bookingType;   // FAMILY / FRIENDS / BUSINESS / PARTY
+   private String status;        // CONFIRMED / CANCELLED
    @ManyToOne
-   @JoinColumn(name = "user_id")
+   @JoinColumn(name = "user_id", nullable = false)
    private User user;
-   // ===== GETTERS =====
+   /* Getters and Setters */
    public Long getId() {
        return id;
    }
-   public String getName() {
-       return name;
+   public String getBookingDate() {
+       return bookingDate;
    }
-   public LocalDate getDate() {
-       return date;
-   }
-   public LocalTime getTime() {
-       return time;
+   public String getBookingTime() {
+       return bookingTime;
    }
    public int getPersons() {
        return persons;
@@ -37,27 +30,29 @@ public class Booking {
    public String getBookingType() {
        return bookingType;
    }
+   public String getStatus() {
+       return status;
+   }
    public User getUser() {
        return user;
    }
-   // ===== SETTERS =====
    public void setId(Long id) {
 this.id = id;
    }
-   public void setName(String name) {
-       this.name = name;
+   public void setBookingDate(String bookingDate) {
+       this.bookingDate = bookingDate;
    }
-   public void setDate(LocalDate date) {
-       this.date = date;
-   }
-   public void setTime(LocalTime time) {
-       this.time = time;
+   public void setBookingTime(String bookingTime) {
+       this.bookingTime = bookingTime;
    }
    public void setPersons(int persons) {
        this.persons = persons;
    }
    public void setBookingType(String bookingType) {
        this.bookingType = bookingType;
+   }
+   public void setStatus(String status) {
+       this.status = status;
    }
    public void setUser(User user) {
        this.user = user;
